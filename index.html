@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jay Session — Web Designer · Des Moines, Iowa</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#faf9f6;--offwhite:#f4f1ea;--paper:#ede8dc;
+  --ink:#1a1812;--ink2:#2e2b22;--dim:#6b6454;--dimmer:#9c9080;
+  --terra:#b85c38;--terra-light:#e8c4b0;--terra-pale:#f7ede6;
+  --sage:#6b7c5c;--sage-light:#c8d4bc;--sage-pale:#edf2e8;
+  --sand:#c4a882;--sand-light:#e8dccb;--walnut:#7a5c3a;
+  --border:#ddd8cc;--amber-pale:#faeeda;--amber-dark:#633806;
+  --blue-pale:#e6f1fb;--blue-dark:#0c447c;
+  --purple-pale:#eeedfe;--purple-dark:#3c3489;
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* ── VIEWS ── */
+.view{display:none}
+.view.active{display:block}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.6rem 5rem;display:flex;justify-content:space-between;align-items:center;transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(250,249,246,.96);backdrop-filter:blur(16px);padding:1rem 5rem;border-bottom-color:var(--border)}
+.logo{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em;cursor:pointer}
+.logo em{font-style:italic;font-weight:300;color:var(--terra)}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+.nav-links a{font-size:.75rem;letter-spacing:.06em;color:var(--dim);text-decoration:none;transition:color .2s;cursor:pointer;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--terra);transition:width .3s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{font-size:.75rem;letter-spacing:.04em;padding:.6rem 1.4rem;background:var(--ink);color:var(--white);text-decoration:none;border-radius:2px;transition:background .2s;cursor:pointer}
+.nav-cta:hover{background:var(--terra)}
+.dashboard-btn{font-size:.7rem;letter-spacing:.06em;padding:.5rem 1.1rem;border:1.5px solid var(--border);border-radius:2px;color:var(--dim);cursor:pointer;transition:all .2s;background:transparent}
+.dashboard-btn:hover{border-color:var(--terra);color:var(--terra)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;padding:0 5rem;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;position:relative;overflow:hidden}
+.hero-blob{position:absolute;right:-200px;top:50%;transform:translateY(-50%);width:700px;height:700px;background:radial-gradient(ellipse,var(--terra-pale) 0%,var(--sand-light) 40%,transparent 70%);border-radius:50%;animation:blobspin 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes blobspin{0%{transform:translateY(-50%) scale(1)}100%{transform:translateY(-54%) scale(1.06)}}
+.hero-left{position:relative;z-index:1;padding:8rem 0 4rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.72rem;letter-spacing:.12em;color:var(--terra);margin-bottom:2rem;opacity:0;animation:fadeup .7s .1s forwards}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--terra)}
+.hero-h1{font-family:'Fraunces',serif;font-size:clamp(3.5rem,6vw,6.5rem);font-weight:900;line-height:.92;letter-spacing:-.03em;color:var(--ink);opacity:0;animation:fadeup .8s .2s forwards}
+.hero-h1 em{font-style:italic;font-weight:300;color:var(--terra);display:block}
+.hero-rule{width:48px;height:2px;background:var(--sand);margin:2.2rem 0;opacity:0;animation:fadeup .7s .38s forwards}
+.hero-sub{font-size:1rem;color:var(--dim);line-height:1.85;max-width:420px;opacity:0;animation:fadeup .8s .45s forwards}
+.hero-actions{display:flex;gap:1rem;margin-top:2.8rem;align-items:center;opacity:0;animation:fadeup .8s .55s forwards}
+.btn-fill{padding:.9rem 2.2rem;background:var(--terra);color:var(--white);font-size:.78rem;letter-spacing:.06em;text-decoration:none;border-radius:2px;transition:background .2s,transform .2s;display:inline-block;border:none;cursor:pointer}
+.btn-fill:hover{background:var(--walnut);transform:translateY(-2px)}
+.btn-ghost{padding:.9rem 2.2rem;background:transparent;color:var(--ink);font-size:.78rem;letter-spacing:.06em;text-decoration:none;border:1.5px solid var(--border);border-radius:2px;transition:border-color .2s,transform .2s;display:inline-block;cursor:pointer}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+.hero-right{position:relative;z-index:1;padding:8rem 0 4rem;display:flex;flex-direction:column;gap:1rem;opacity:0;animation:fadeup .9s .5s forwards}
+.hero-card{background:var(--offwhite);border:1px solid var(--border);padding:1.6rem 2rem;border-radius:4px;display:flex;justify-content:space-between;align-items:center;transition:transform .3s,background .2s,border-color .2s}
+.hero-card:hover{transform:translateX(8px);background:var(--paper);border-color:var(--sand)}
+.hc-label{font-size:.7rem;letter-spacing:.08em;color:var(--dimmer);margin-bottom:.3rem}
+.hc-val{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:var(--ink);line-height:1}
+.hc-icon{font-size:1.6rem;opacity:.5}
+.avail-dot{width:7px;height:7px;background:#5a9c5a;border-radius:50%;animation:pulse 2s infinite;display:inline-block;margin-right:.4rem}
+
+/* ── MARQUEE ── */
+.marquee-wrap{overflow:hidden;background:var(--ink);padding:.85rem 0}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 28s linear infinite}
+.marquee-item{font-family:'Instrument Serif',serif;font-style:italic;font-size:1rem;color:rgba(250,249,246,.45);padding:0 1.8rem;display:inline-flex;align-items:center;gap:1.8rem;flex-shrink:0}
+.m-dot{width:4px;height:4px;background:var(--terra);border-radius:50%;flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── ABOUT ── */
+#about{padding:10rem 5rem;display:grid;grid-template-columns:5fr 4fr;gap:8rem;align-items:start}
+.about-sticky{position:sticky;top:7rem}
+.about-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;letter-spacing:.1em;color:var(--terra);margin-bottom:1.5rem}
+.about-tag::before{content:'';width:18px;height:1px;background:var(--terra)}
+.about-h{font-family:'Fraunces',serif;font-size:clamp(2.4rem,3.5vw,3.5rem);font-weight:700;line-height:1;color:var(--ink);letter-spacing:-.02em;margin-bottom:2rem}
+.about-h em{font-style:italic;font-weight:300;color:var(--terra)}
+.about-p{font-size:.97rem;color:var(--dim);line-height:1.95;margin-bottom:1.2rem}
+.about-p strong{color:var(--ink);font-weight:500}
+.about-right{display:flex;flex-direction:column;gap:0}
+.about-row{padding:1.5rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;transition:padding-left .25s}
+.about-row:first-child{border-top:1px solid var(--border)}
+.about-row:hover{padding-left:.5rem}
+.ar-label{font-size:.78rem;color:var(--dimmer)}
+.ar-val{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--ink)}
+.avail-pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--sage-pale);color:var(--sage);font-size:.68rem;letter-spacing:.06em;padding:.25rem .7rem;border-radius:99px}
+
+/* ── SERVICES ── */
+#services{padding:10rem 5rem;background:var(--offwhite);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.section-tag{font-size:.7rem;letter-spacing:.1em;color:var(--terra);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.section-tag::before{content:'';width:18px;height:1px;background:var(--terra)}
+.section-h{font-family:'Fraunces',serif;font-size:clamp(2.5rem,4.5vw,4.2rem);font-weight:900;color:var(--ink);line-height:.92;letter-spacing:-.03em;margin-bottom:4rem}
+.section-h em{font-style:italic;font-weight:300;color:var(--terra)}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pkg{background:var(--white);border:1px solid var(--border);padding:3rem 2.5rem;border-radius:4px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.pkg:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(26,24,18,.08);border-color:var(--sand)}
+.pkg-stripe{position:absolute;top:0;left:0;right:0;height:3px;background:var(--border);transition:background .3s}
+.pkg:hover .pkg-stripe,.pkg-featured .pkg-stripe{background:var(--terra)}
+.pkg-featured{border-color:var(--terra-light);background:var(--terra-pale)}
+.pkg-badge{display:inline-block;font-size:.6rem;letter-spacing:.1em;padding:.25rem .8rem;background:var(--terra);color:var(--white);border-radius:99px;margin-bottom:1.2rem}
+.pkg-num{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:900;color:var(--border);line-height:1;margin-bottom:1.2rem}
+.pkg-featured .pkg-num{color:var(--terra-light)}
+.pkg-name{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:700;color:var(--ink);margin-bottom:.3rem}
+.pkg-price{font-size:.75rem;letter-spacing:.06em;color:var(--terra);margin-bottom:1.2rem}
+.pkg-desc{font-size:.87rem;color:var(--dim);line-height:1.75;margin-bottom:2rem}
+.pkg-features{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.pkg-features li{font-size:.83rem;color:var(--dim);display:flex;gap:.7rem;align-items:baseline}
+.pkg-features li::before{content:'—';color:var(--sand);flex-shrink:0;font-size:.7rem}
+
+/* ── NEW SECTION ── */
+#my-journey{padding:10rem 5rem}
+.new-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center}
+.new-h{font-family:'Fraunces',serif;font-size:clamp(2.5rem,4vw,4rem);font-weight:900;line-height:.92;letter-spacing:-.03em;color:var(--ink);margin-bottom:1.5rem}
+.new-h em{font-style:italic;font-weight:300;color:var(--terra)}
+.new-p{font-size:.97rem;color:var(--dim);line-height:1.9;margin-bottom:2rem}
+.new-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2.5rem}
+.ns{background:var(--paper);border:1px solid var(--border);padding:1.4rem 1.2rem;border-radius:4px;text-align:center;transition:transform .2s}
+.ns:hover{transform:translateY(-3px)}
+.ns-num{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:900;color:var(--terra);line-height:1;margin-bottom:.3rem}
+.ns-label{font-size:.65rem;letter-spacing:.08em;color:var(--dimmer)}
+.new-right{background:var(--offwhite);border:1px solid var(--border);padding:3rem;border-radius:4px}
+.nr-title{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:.8rem}
+.nr-title em{font-style:italic;font-weight:300;color:var(--terra)}
+.nr-p{font-size:.85rem;color:var(--dim);line-height:1.8;margin-bottom:2rem}
+.status-list{display:flex;flex-direction:column;gap:.6rem;margin-bottom:2rem}
+.sl-row{display:flex;align-items:center;gap:.8rem;padding:.75rem 1rem;background:var(--white);border:1px solid var(--border);border-radius:3px}
+.sl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sl-dot.on{background:#5a9c5a;animation:pulse 2s infinite}
+.sl-dot.off{background:var(--sand)}
+.sl-label{font-size:.68rem;letter-spacing:.06em;color:var(--dimmer)}
+.sl-val{font-size:.82rem;color:var(--ink);font-weight:500;margin-top:1px}
+
+/* ── PROCESS ── */
+#process{padding:10rem 5rem;background:var(--ink);border-top:1px solid rgba(255,255,255,.06)}
+#process .section-tag{color:var(--terra-light)}
+#process .section-tag::before{background:var(--terra-light)}
+#process .section-h{color:var(--white)}
+#process .section-h em{color:var(--terra-light)}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:5rem}
+.proc-step{padding:2.5rem 2rem;border-right:1px solid rgba(255,255,255,.06);transition:background .3s}
+.proc-step:last-child{border-right:none}
+.proc-step:hover{background:rgba(255,255,255,.02)}
+.proc-dot{width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--terra);margin-bottom:2rem;transition:background .3s}
+.proc-step:hover .proc-dot{background:var(--terra)}
+.proc-num{font-family:'Fraunces',serif;font-size:.75rem;font-style:italic;color:var(--terra);margin-bottom:.6rem}
+.proc-title{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:.6rem}
+.proc-desc{font-size:.83rem;color:rgba(250,249,246,.45);line-height:1.8}
+.proc-day{font-size:.68rem;letter-spacing:.08em;color:var(--terra);margin-top:1.2rem}
+
+/* ── CONTACT ── */
+#contact{padding:10rem 5rem;position:relative;overflow:hidden}
+.contact-blob{position:absolute;left:-200px;bottom:-200px;width:600px;height:600px;background:radial-gradient(circle,var(--sage-pale) 0%,transparent 70%);border-radius:50%;animation:blobspin 20s ease-in-out infinite alternate;pointer-events:none}
+.contact-inner{max-width:860px;margin:0 auto;position:relative;z-index:1}
+.contact-h{font-family:'Fraunces',serif;font-size:clamp(3rem,6.5vw,6rem);font-weight:900;line-height:.9;letter-spacing:-.04em;color:var(--ink);margin-bottom:1.2rem}
+.contact-h em{font-style:italic;font-weight:300;color:var(--terra)}
+.contact-sub{font-size:1rem;color:var(--dim);line-height:1.8;margin-bottom:3.5rem;max-width:500px}
+.contact-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:3rem}
+.cm{padding:1.6rem 1.4rem;background:var(--offwhite);border:1px solid var(--border);border-radius:4px;transition:transform .25s,border-color .25s,background .25s}
+.cm:hover{transform:translateY(-4px);border-color:var(--sand);background:var(--paper)}
+.cm-label{font-size:.65rem;letter-spacing:.1em;color:var(--dimmer);margin-bottom:.4rem}
+.cm-val{font-size:.92rem;color:var(--ink);font-weight:500}
+input,textarea,select{width:100%;background:var(--offwhite);border:1px solid var(--border);border-radius:3px;padding:.95rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:var(--ink);outline:none;transition:border-color .2s,background .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--terra);background:var(--white)}
+input::placeholder,textarea::placeholder{color:var(--dimmer)}
+textarea{resize:vertical;min-height:120px;line-height:1.7}
+.cf-form{display:flex;flex-direction:column;gap:.8rem}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.cf-submit{padding:1.1rem;background:var(--ink);color:var(--white);border:none;font-family:'DM Sans',sans-serif;font-size:.82rem;letter-spacing:.06em;border-radius:3px;cursor:pointer;transition:background .2s;width:100%}
+.cf-submit:hover{background:var(--terra)}
+.cf-success{display:none;text-align:center;padding:2.5rem;background:var(--sage-pale);border:1px solid var(--sage-light);border-radius:4px;font-family:'Instrument Serif',serif;font-style:italic;font-size:1.1rem;color:var(--sage)}
+
+/* ── FOOTER ── */
+footer{padding:2rem 5rem;background:var(--offwhite);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.foot-logo{font-family:'Fraunces',serif;font-size:1rem;font-weight:700;color:var(--ink)}
+.foot-logo em{font-style:italic;font-weight:300;color:var(--terra)}
+.foot-copy{font-size:.72rem;color:var(--dimmer);letter-spacing:.04em}
+.foot-links{display:flex;gap:2rem}
+.foot-links a{font-size:.72rem;letter-spacing:.04em;color:var(--dimmer);text-decoration:none;transition:color .2s;cursor:pointer}
+.foot-links a:hover{color:var(--terra)}
+
+/* ══════════════════════════════════
+   DASHBOARD
+══════════════════════════════════ */
+#dashboard-view{background:var(--offwhite);min-height:100vh}
+.dash-nav{background:var(--white);border-bottom:1px solid var(--border);padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.dash-logo{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;color:var(--ink);cursor:pointer}
+.dash-logo em{font-style:italic;font-weight:300;color:var(--terra)}
+.dash-logo span{font-size:.6rem;letter-spacing:.12em;color:var(--dimmer);margin-left:.6rem;vertical-align:middle;text-transform:uppercase}
+.back-btn{font-size:.72rem;letter-spacing:.06em;color:var(--dim);cursor:pointer;display:flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border:1px solid var(--border);border-radius:3px;transition:all .2s}
+.back-btn:hover{color:var(--terra);border-color:var(--terra)}
+
+.dash-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);background:var(--white);padding:0 3rem;overflow-x:auto}
+.dash-tab{font-size:.72rem;letter-spacing:.06em;color:var(--dimmer);padding:.8rem 1.4rem;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.dash-tab.active{color:var(--terra);border-bottom-color:var(--terra)}
+.dash-tab:hover:not(.active){color:var(--ink)}
+
+.dash-content{padding:2.5rem 3rem;max-width:1300px;margin:0 auto}
+
+.dash-panel{display:none}
+.dash-panel.active{display:block}
+
+/* Stats row */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:1.4rem 1.6rem}
+.sc-label{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dimmer);margin-bottom:.4rem}
+.sc-val{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--ink);line-height:1}
+.sc-val.terra{color:var(--terra)}
+
+/* Cards */
+.dash-card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:2rem;margin-bottom:1.5rem}
+.dc-title{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+.dc-title::before{content:'';width:14px;height:1px;background:var(--terra)}
+
+/* Form grids */
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fg4{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:.8rem;margin-bottom:1rem;align-items:end}
+label{font-size:.68rem;letter-spacing:.06em;color:var(--dim);display:block;margin-bottom:4px}
+.add-btn{padding:0 1.4rem;height:42px;background:var(--terra);color:var(--white);border:none;border-radius:3px;font-size:.78rem;cursor:pointer;white-space:nowrap;transition:background .2s}
+.add-btn:hover{background:var(--walnut)}
+
+/* Table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:6px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead{background:var(--offwhite)}
+th{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:10px 14px;border-bottom:1px solid var(--border);text-align:left;font-weight:500}
+td{padding:11px 14px;border-bottom:1px solid var(--border);font-size:.85rem;color:var(--ink);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--terra-pale)}
+.mono{font-family:monospace;font-size:.75rem;color:var(--dimmer)}
+.badge{font-size:.62rem;padding:3px 9px;border-radius:99px;display:inline-block}
+.pkg-s{background:var(--blue-pale);color:var(--blue-dark)}
+.pkg-st{background:var(--amber-pale);color:var(--amber-dark)}
+.pkg-p{background:var(--purple-pale);color:var(--purple-dark)}
+.st-pending{background:var(--paper);color:var(--dim)}
+.st-active{background:#eaf3de;color:#27500a}
+.st-complete{background:#e1f5ee;color:#085041}
+.pay-unpaid{color:#a32d2d;font-weight:500}
+.pay-partial{color:#854f0b;font-weight:500}
+.pay-full{color:var(--sage);font-weight:500}
+.del-btn{background:none;border:none;color:var(--dimmer);cursor:pointer;font-size:13px;padding:2px 6px;border-radius:3px;transition:color .2s}
+.del-btn:hover{color:#a32d2d}
+.empty-row{text-align:center;padding:3rem;color:var(--dimmer);font-size:.88rem}
+
+/* Invoice builder */
+.inv-preview{border:2px solid var(--border);border-radius:6px;padding:2rem;background:var(--white)}
+.inv-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:2px solid var(--ink)}
+.inv-from-name{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--ink)}
+.inv-from-name em{font-style:italic;font-weight:300;color:var(--terra)}
+.inv-from-sub{font-size:.68rem;letter-spacing:.08em;color:var(--dimmer);margin-top:3px}
+.inv-word{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;color:var(--ink);text-align:right}
+.inv-num{font-size:.68rem;letter-spacing:.06em;color:var(--dimmer);text-align:right;margin-top:3px}
+.inv-bill-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:1.5rem}
+.inv-label{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dimmer);margin-bottom:.5rem}
+.inv-field{font-size:.88rem;color:var(--ink);font-weight:500;min-height:18px}
+.inv-table{width:100%;border-collapse:collapse;margin-bottom:1rem}
+.inv-table th{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--white);padding:8px 12px;text-align:left}
+.inv-table td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:.85rem}
+.inv-table td:last-child{text-align:right;font-family:'Fraunces',serif;font-size:1rem;font-weight:700}
+.inv-totals{display:flex;justify-content:flex-end}
+.inv-totals-inner{width:220px}
+.inv-tot-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:.85rem}
+.inv-tot-row:last-child{border-bottom:none;border-top:2px solid var(--ink);padding-top:8px;font-weight:700}
+.inv-tot-row:last-child .it-val{font-family:'Fraunces',serif;font-size:1.1rem}
+
+/* Checklist */
+.checklist{display:flex;flex-direction:column;gap:0}
+.cl-section{margin-bottom:1.5rem}
+.cl-sec-title{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);padding-bottom:8px;border-bottom:1.5px solid var(--terra);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.cl-sec-title::before{content:'';width:12px;height:1px;background:var(--terra)}
+.cl-item{display:flex;align-items:start;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--border);cursor:pointer}
+.cl-item:last-child{border-bottom:none}
+.cl-box{width:16px;height:16px;border:1.5px solid var(--border);border-radius:2px;flex-shrink:0;margin-top:1px;transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent}
+.cl-item.done .cl-box{background:var(--sage);border-color:var(--sage);color:white}
+.cl-text{font-size:.85rem;color:var(--dim);line-height:1.5}
+.cl-item.done .cl-text{color:var(--dimmer);text-decoration:line-through}
+.cl-strong{font-weight:500;color:var(--ink);display:block}
+.cl-item.done .cl-strong{color:var(--dimmer)}
+.cl-note{font-size:.72rem;color:var(--dimmer);font-style:italic}
+
+/* Notes / scripts */
+.script-card{border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:1rem}
+.sc-head{background:var(--offwhite);padding:.8rem 1.2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.sc-name{font-size:.85rem;font-weight:500;color:var(--ink)}
+.sc-tag{font-size:.62rem;letter-spacing:.08em;color:var(--dimmer);background:var(--paper);padding:2px 8px;border-radius:99px}
+.sc-body{padding:1rem 1.2rem;font-size:.85rem;color:var(--dim);line-height:1.85}
+.sc-body strong{color:var(--ink);font-weight:500}
+.sc-fill{font-style:italic;color:var(--terra);background:var(--terra-pale);padding:0 3px;border-radius:2px}
+.copy-btn{font-size:.65rem;letter-spacing:.06em;padding:.3rem .8rem;border:1px solid var(--border);border-radius:3px;cursor:pointer;background:transparent;color:var(--dim);transition:all .2s}
+.copy-btn:hover{background:var(--terra);color:white;border-color:var(--terra)}
+.copy-btn.copied{background:var(--sage-pale);color:var(--sage);border-color:var(--sage-light)}
+
+/* Save indicator */
+.save-toast{position:fixed;bottom:2rem;right:2rem;background:var(--sage-pale);border:1px solid var(--sage-light);color:var(--sage);font-size:.78rem;padding:.6rem 1.2rem;border-radius:4px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999}
+.save-toast.show{opacity:1}
+
+@keyframes fadeup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.reveal{opacity:1;transform:translateY(0);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.pin-overlay{position:fixed;inset:0;background:rgba(26,24,18,.75);z-index:9999;display:none;align-items:center;justify-content:center}
+.pin-overlay.show{display:flex}
+.pin-box{background:var(--white);border-radius:8px;padding:2.5rem;width:300px;text-align:center;border:1px solid var(--border)}
+.pin-title{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:.3rem}
+.pin-sub{font-size:.78rem;color:var(--dimmer);margin-bottom:1.4rem}
+.pin-input{width:100%;text-align:center;font-size:1.6rem;letter-spacing:.4em;padding:.8rem;border:1.5px solid var(--border);border-radius:4px;outline:none;margin-bottom:.8rem;font-family:'Fraunces',serif}
+.pin-input:focus{border-color:var(--terra)}
+.pin-error{font-size:.75rem;color:#a32d2d;margin-bottom:.8rem;display:none;min-height:1rem}
+.pin-btn{width:100%;padding:.9rem;background:var(--terra);color:var(--white);border:none;border-radius:3px;font-size:.85rem;cursor:pointer;transition:background .2s;margin-bottom:.6rem}
+.pin-btn:hover{background:var(--walnut)}
+.pin-cancel{font-size:.72rem;color:var(--dimmer);cursor:pointer;transition:color .2s;background:none;border:none;width:100%}
+.pin-cancel:hover{color:var(--terra)}
+
+@media(max-width:1024px){
+  nav,nav.solid{padding-left:2rem;padding-right:2rem}
+  #hero,#about,#services,#new,#process,#contact,footer{padding-left:2rem;padding-right:2rem}
+  #hero{grid-template-columns:1fr;padding-top:7rem;padding-bottom:3rem}
+  .hero-right{padding-top:0}
+  #about{grid-template-columns:1fr;gap:3rem}
+  .about-sticky{position:relative;top:0}
+  .pkg-grid,.new-inner,.proc-grid,.contact-methods{grid-template-columns:1fr}
+  .cf-row,.fg2,.fg3,.fg4,.stats-row{grid-template-columns:1fr}
+  .nav-links{display:none}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+  .dash-content{padding:1.5rem}
+  .dash-nav,.dash-tabs{padding-left:1.5rem;padding-right:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- SAVE TOAST -->
+<div class="save-toast" id="toast">✦ Saved</div>
+
+<!-- PIN MODAL -->
+<div class="pin-overlay" id="pin-overlay">
+  <div class="pin-box">
+    <div class="pin-title">Dashboard</div>
+    <div class="pin-sub">Enter your PIN to continue</div>
+    <input class="pin-input" type="password" id="pin-input" maxlength="6" placeholder="······" onkeydown="if(event.key==='Enter')checkPin()"/>
+    <div class="pin-error" id="pin-error">Incorrect PIN. Try again.</div>
+    <button class="pin-btn" onclick="checkPin()">Unlock →</button>
+    <button class="pin-cancel" onclick="closePin()">Cancel</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PUBLIC WEBSITE VIEW
+══════════════════════════════════ -->
+<div id="website-view" class="view active">
+
+<nav id="nav">
+  <div class="logo" onclick="scrollTo(0,0)">Jay <em>Session</em></div>
+  <ul class="nav-links">
+    <li><a onclick="scrollToSection('about')">About</a></li>
+    <li><a onclick="scrollToSection('services')">Services</a></li>
+    <li><a onclick="scrollToSection('my-journey')">My Journey</a></li>
+    <li><a onclick="scrollToSection('process')">Process</a></li>
+    <li><a onclick="scrollToSection('contact')">Contact</a></li>
+    <li><button class="dashboard-btn" onclick="showDashboard()">Dashboard ↗</button></li>
+  </ul>
+  <a class="nav-cta" onclick="scrollToSection('contact')">Get a Quote</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Web Designer · Des Moines, Iowa</div>
+    <h1 class="hero-h1">Custom<br>websites<br><em>that convert.</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">I build clean, handcrafted websites for Des Moines businesses that want to look as good online as they do in person. No templates. Flat rates from $400.</p>
+    <div class="hero-actions">
+      <button class="btn-fill" onclick="scrollToSection('contact')">Start a Project</button>
+      <button class="btn-ghost" onclick="scrollToSection('services')">View Packages</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card"><div><div class="hc-label">Starting price</div><div class="hc-val">$400</div></div><div class="hc-icon">💰</div></div>
+    <div class="hero-card"><div><div class="hc-label">Templates used</div><div class="hc-val">Zero. Ever.</div></div><div class="hc-icon">🚫</div></div>
+    <div class="hero-card"><div><div class="hc-label">Turnaround</div><div class="hc-val">1–6 Weeks</div></div><div class="hc-icon">⚡</div></div>
+    <div class="hero-card"><div><div class="hc-label">Availability</div><div class="hc-val"><span class="avail-dot"></span>Open Now</div></div><div class="hc-icon">✅</div></div>
+    <div class="hero-card"><div><div class="hc-label">Payment split</div><div class="hc-val">50/50</div></div><div class="hc-icon">🤝</div></div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="m-dot"></span>Custom Web Design</div>
+    <div class="marquee-item"><span class="m-dot"></span>Mobile Responsive</div>
+    <div class="marquee-item"><span class="m-dot"></span>Des Moines Iowa</div>
+    <div class="marquee-item"><span class="m-dot"></span>Flat Rate Pricing</div>
+    <div class="marquee-item"><span class="m-dot"></span>SEO Optimized</div>
+    <div class="marquee-item"><span class="m-dot"></span>Fast Turnaround</div>
+    <div class="marquee-item"><span class="m-dot"></span>No Templates Ever</div>
+    <div class="marquee-item"><span class="m-dot"></span>50 / 50 Payment</div>
+    <div class="marquee-item"><span class="m-dot"></span>Custom Web Design</div>
+    <div class="marquee-item"><span class="m-dot"></span>Mobile Responsive</div>
+    <div class="marquee-item"><span class="m-dot"></span>Des Moines Iowa</div>
+    <div class="marquee-item"><span class="m-dot"></span>Flat Rate Pricing</div>
+    <div class="marquee-item"><span class="m-dot"></span>SEO Optimized</div>
+    <div class="marquee-item"><span class="m-dot"></span>Fast Turnaround</div>
+    <div class="marquee-item"><span class="m-dot"></span>No Templates Ever</div>
+    <div class="marquee-item"><span class="m-dot"></span>50 / 50 Payment</div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="about-sticky reveal">
+    <p class="about-tag">About Me</p>
+    <h2 class="about-h">I build websites<br>that <em>grow</em><br>businesses.</h2>
+    <p class="about-p">Hey — I'm <strong>Jay Session</strong>, a web designer based right here in Des Moines, Iowa. I started doing this because I kept walking past great local businesses with no website, or one so outdated it was hurting them.</p>
+    <p class="about-p">I work <strong>directly with business owners</strong> — one project at a time. No agencies, no outsourcing, no runaround. When you hire me, you get me.</p>
+    <p class="about-p">Every site is built from scratch. <strong>Flat rates. No hidden fees. No templates. Ever.</strong></p>
+    <button class="btn-fill" style="margin-top:1.8rem" onclick="scrollToSection('contact')">Let's Work Together</button>
+  </div>
+  <div class="about-right reveal" style="transition-delay:.15s">
+    <div class="about-row"><span class="ar-label">Based in</span><span class="ar-val">Des Moines, Iowa</span></div>
+    <div class="about-row"><span class="ar-label">Specializes in</span><span class="ar-val">Local Businesses</span></div>
+    <div class="about-row"><span class="ar-label">Templates used</span><span class="ar-val">Zero. Ever.</span></div>
+    <div class="about-row"><span class="ar-label">Starting price</span><span class="ar-val">$400 flat rate</span></div>
+    <div class="about-row"><span class="ar-label">Turnaround</span><span class="ar-val">1–6 Weeks</span></div>
+    <div class="about-row"><span class="ar-label">Response time</span><span class="ar-val">Within 24 hours</span></div>
+    <div class="about-row"><span class="ar-label">Payment</span><span class="ar-val">50% now / 50% on launch</span></div>
+    <div class="about-row"><span class="ar-label">Availability</span><span class="ar-val"><span class="avail-pill"><span class="avail-dot"></span>Open for Projects</span></span></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="reveal">
+    <p class="section-tag">Pricing</p>
+    <h2 class="section-h">Three simple<br><em>packages.</em></h2>
+  </div>
+  <div class="pkg-grid reveal" style="transition-delay:.1s">
+    <div class="pkg"><div class="pkg-stripe"></div><div class="pkg-num">01</div><div class="pkg-name">Starter</div><div class="pkg-price">$400 flat · 1–2 weeks</div><p class="pkg-desc">Get your business online with a clean, professional site that works on every device.</p><ul class="pkg-features"><li>Up to 3 pages</li><li>Mobile friendly layout</li><li>Contact form & Google Maps</li><li>Basic SEO setup</li><li>1 round of revisions</li><li>Launch support included</li></ul></div>
+    <div class="pkg pkg-featured"><div class="pkg-stripe"></div><div class="pkg-badge">Most Popular</div><div class="pkg-num">02</div><div class="pkg-name">Standard</div><div class="pkg-price">$650 flat · 2–4 weeks</div><p class="pkg-desc">A fully custom site built around your brand with animations and everything you need to stand out.</p><ul class="pkg-features"><li>Up to 5 pages</li><li>Custom design & branding</li><li>Scroll animations</li><li>Full SEO + Analytics</li><li>2 rounds of revisions</li><li>Design files included</li></ul></div>
+    <div class="pkg"><div class="pkg-stripe"></div><div class="pkg-num">03</div><div class="pkg-name">Premium</div><div class="pkg-price">$950 flat · 4–6 weeks</div><p class="pkg-desc">The full experience — a premium site that sets your business apart and makes a real impression.</p><ul class="pkg-features"><li>Up to 7 pages</li><li>Advanced animations</li><li>Menu or catalog page</li><li>Full SEO + local search</li><li>30-day post-launch support</li><li>3 rounds of revisions</li></ul></div>
+  </div>
+  <div class="reveal" style="transition-delay:.2s;margin-top:3rem">
+    <p class="section-tag" style="margin-bottom:1.2rem">Add-ons</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden">
+      <div style="background:var(--white);padding:1.6rem 1.8rem;transition:background .2s" onmouseenter="this.style.background='var(--paper)'" onmouseleave="this.style.background='var(--white)'">
+        <div style="font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:.2rem">Extra Page</div>
+        <div style="font-size:.75rem;color:var(--dimmer);margin-bottom:.8rem">Any additional page</div>
+        <div style="font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;color:var(--terra)">$75</div>
+      </div>
+      <div style="background:var(--white);padding:1.6rem 1.8rem;transition:background .2s" onmouseenter="this.style.background='var(--paper)'" onmouseleave="this.style.background='var(--white)'">
+        <div style="font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:.2rem">Logo Design</div>
+        <div style="font-size:.75rem;color:var(--dimmer);margin-bottom:.8rem">Clean, simple logo</div>
+        <div style="font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;color:var(--terra)">$125</div>
+      </div>
+      <div style="background:var(--white);padding:1.6rem 1.8rem;transition:background .2s" onmouseenter="this.style.background='var(--paper)'" onmouseleave="this.style.background='var(--white)'">
+        <div style="font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:.2rem">Monthly Updates</div>
+        <div style="font-size:.75rem;color:var(--dimmer);margin-bottom:.8rem">Content changes anytime</div>
+        <div style="font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;color:var(--terra)">$60<span style="font-size:.9rem;font-weight:400;color:var(--dimmer)">/mo</span></div>
+      </div>
+      <div style="background:var(--white);padding:1.6rem 1.8rem;transition:background .2s" onmouseenter="this.style.background='var(--paper)'" onmouseleave="this.style.background='var(--white)'">
+        <div style="font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:.2rem">Rush Delivery</div>
+        <div style="font-size:.75rem;color:var(--dimmer);margin-bottom:.8rem">Half the normal timeline</div>
+        <div style="font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;color:var(--terra)">+$150</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal" style="transition-delay:.3s;margin-top:3rem;text-align:center">
+    <button class="btn-fill" onclick="scrollToSection('contact')">Get a Free Quote</button>
+  </div>
+</section>
+  <div class="new-inner">
+    <div class="reveal">
+      <p class="about-tag">Just Getting Started</p>
+      <h2 class="new-h">Fresh eyes.<br><em>Real craft.</em></h2>
+      <p class="new-p">I'm new — which means I'm hungry, meticulous, and treating every project like it defines my entire career. Because right now, it does.</p>
+      <p class="new-p">I'm offering my first project at a reduced rate in exchange for an honest review. You get a premium custom site. I get a real showcase. Everyone wins.</p>
+      <div class="new-stats">
+        <div class="ns"><div class="ns-num">0</div><div class="ns-label">Templates used</div></div>
+        <div class="ns"><div class="ns-num">100%</div><div class="ns-label">Custom built</div></div>
+        <div class="ns"><div class="ns-num">$0</div><div class="ns-label">Hidden fees</div></div>
+        <div class="ns"><div class="ns-num">24h</div><div class="ns-label">Response time</div></div>
+      </div>
+      <button class="btn-fill" onclick="scrollToSection('contact')">Claim the First Spot</button>
+    </div>
+    <div class="new-right reveal" style="transition-delay:.15s">
+      <h3 class="nr-title">Your business could be<br><em>the one that starts it all.</em></h3>
+      <p class="nr-p">I'm taking on my first clients now. No portfolio yet — just a serious designer ready to do the best work of his life for whoever gives him the chance.</p>
+      <div class="status-list">
+        <div class="sl-row"><div class="sl-dot on"></div><div><div class="sl-label">Status</div><div class="sl-val">Open for new projects</div></div></div>
+        <div class="sl-row"><div class="sl-dot off"></div><div><div class="sl-label">Portfolio</div><div class="sl-val">Building — yours could be first</div></div></div>
+        <div class="sl-row"><div class="sl-dot on"></div><div><div class="sl-label">Slots available</div><div class="sl-val">2–3 spots open this month</div></div></div>
+        <div class="sl-row"><div class="sl-dot on"></div><div><div class="sl-label">First project offer</div><div class="sl-val">Reduced rate + honest review</div></div></div>
+      </div>
+      <button class="btn-fill" style="width:100%" onclick="scrollToSection('contact')">Get in Touch →</button>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="reveal">
+    <p class="section-tag">How It Works</p>
+    <h2 class="section-h">Simple from<br><em>start to finish.</em></h2>
+  </div>
+  <div class="proc-grid reveal" style="transition-delay:.1s">
+    <div class="proc-step"><div class="proc-dot"></div><div class="proc-num">Step one</div><h3 class="proc-title">We Talk</h3><p class="proc-desc">A quick call or message to learn about your business, your goals, and what you need.</p><div class="proc-day">Day 1</div></div>
+    <div class="proc-step"><div class="proc-dot"></div><div class="proc-num">Step two</div><h3 class="proc-title">You Share</h3><p class="proc-desc">Send over your logo, photos, and content. Don't have much? I'll work with what you have.</p><div class="proc-day">Days 2–3</div></div>
+    <div class="proc-step"><div class="proc-dot"></div><div class="proc-num">Step three</div><h3 class="proc-title">I Build</h3><p class="proc-desc">I design and develop your site from scratch. You get a live preview, give feedback, I refine.</p><div class="proc-day">Weeks 1–4</div></div>
+    <div class="proc-step"><div class="proc-dot"></div><div class="proc-num">Step four</div><h3 class="proc-title">We Launch</h3><p class="proc-desc">Final approval, then it goes live. I handle all the technical setup — you just share the link.</p><div class="proc-day">Launch Day</div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-blob"></div>
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="about-tag">Get In Touch</p>
+      <h2 class="contact-h">Let's build<br>something <em>great.</em></h2>
+      <p class="contact-sub">Ready to start or just have a question? I reply within 24 hours — always.</p>
+    </div>
+    <div class="contact-methods reveal" style="transition-delay:.1s">
+      <div class="cm"><div class="cm-label">Call or Text</div><div class="cm-val">515-777-6043</div></div>
+      <div class="cm"><div class="cm-label">Email</div><div class="cm-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e5968096968c8a8b8f849cd7d0a58288848c89cb868a88">[email&#160;protected]</a></div></div>
+      <div class="cm"><div class="cm-label">Location</div><div class="cm-val">Des Moines, Iowa</div></div>
+    </div>
+    <form class="cf-form reveal" style="transition-delay:.2s" id="cf-form" action="https://formspree.io/f/xvzwveje" method="POST">
+      <div class="cf-row">
+        <input type="text" name="name" placeholder="Your name" required/>
+        <input type="text" name="business" placeholder="Your business"/>
+      </div>
+      <div class="cf-row">
+        <input type="tel" name="phone" placeholder="Phone number"/>
+        <input type="email" name="email" placeholder="Email address" required/>
+      </div>
+      <textarea name="message" placeholder="Tell me about your project..." required></textarea>
+      <button type="submit" class="cf-submit">Send Message — I'll Reply Within 24 Hours →</button>
+    </form>
+    <div class="cf-success" id="cf-success">✦ Got it — I'll be in touch within 24 hours. Talk soon!</div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">Jay <em>Session</em></div>
+  <div class="foot-copy">© 2026 · Des Moines, Iowa · All rights reserved</div>
+  <div class="foot-links">
+    <a onclick="scrollToSection('about')">About</a>
+    <a onclick="scrollToSection('services')">Services</a>
+    <a onclick="scrollToSection('process')">Process</a>
+    <a onclick="scrollToSection('contact')">Contact</a>
+    <a onclick="showDashboard()" style="color:var(--terra)">Dashboard</a>
+  </div>
+</footer>
+
+</div><!-- end website-view -->
+
+<!-- ══════════════════════════════════
+     DASHBOARD VIEW
+══════════════════════════════════ -->
+<div id="dashboard-view" class="view">
+
+<div class="dash-nav">
+  <div class="dash-logo" onclick="showWebsite()">Jay <em>Session</em> <span>Business Hub</span></div>
+  <button class="back-btn" onclick="showWebsite()">← Back to Website</button>
+</div>
+
+<div class="dash-tabs">
+  <div class="dash-tab active" onclick="showTab('clients')">Client Tracker</div>
+  <div class="dash-tab" onclick="showTab('invoice')">Invoice Builder</div>
+  <div class="dash-tab" onclick="showTab('checklist')">Onboarding Checklist</div>
+  <div class="dash-tab" onclick="showTab('scripts')">Scripts & Templates</div>
+</div>
+
+<div class="dash-content">
+
+  <!-- ── CLIENT TRACKER ── -->
+  <div class="dash-panel active" id="panel-clients">
+    <div class="stats-row">
+      <div class="stat-card"><div class="sc-label">Total clients</div><div class="sc-val" id="s-total">0</div></div>
+      <div class="stat-card"><div class="sc-label">Active projects</div><div class="sc-val terra" id="s-active">0</div></div>
+      <div class="stat-card"><div class="sc-label">Total revenue</div><div class="sc-val" id="s-revenue">$0</div></div>
+      <div class="stat-card"><div class="sc-label">Completed</div><div class="sc-val" id="s-done">0</div></div>
+    </div>
+    <div class="dash-card">
+      <div class="dc-title">Add new client</div>
+      <div class="fg3">
+        <div><label>Client name</label><input type="text" id="f-name" placeholder="e.g. Café Con Leche"/></div>
+        <div><label>Date signed</label><input type="date" id="f-date"/></div>
+        <div><label>Package</label><select id="f-pkg"><option value="Starter">Starter — $400</option><option value="Standard">Standard — $650</option><option value="Premium">Premium — $950</option></select></div>
+      </div>
+      <div class="fg4">
+        <div><label>Amount paid ($)</label><input type="number" id="f-amount" placeholder="0" min="0"/></div>
+        <div><label>Payment status</label><select id="f-pay"><option value="Unpaid">Unpaid</option><option value="50% Deposit">50% Deposit</option><option value="Paid in Full">Paid in Full</option></select></div>
+        <div><label>Project status</label><select id="f-status"><option value="Pending">Pending</option><option value="Active">Active</option><option value="Complete">Complete</option></select></div>
+        <div><button class="add-btn" onclick="addClient()">+ Add</button></div>
+      </div>
+    </div>
+    <div class="dash-card">
+      <div class="dc-title">All clients</div>
+      <div style="display:flex;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap">
+        <input type="text" id="cl-search" placeholder="Search clients..." style="flex:1;min-width:160px" oninput="renderClients()"/>
+        <select style="width:150px" onchange="clFilterPkg=this.value;renderClients()"><option value="">All packages</option><option value="Starter">Starter</option><option value="Standard">Standard</option><option value="Premium">Premium</option></select>
+        <select style="width:150px" onchange="clFilterSt=this.value;renderClients()"><option value="">All statuses</option><option value="Pending">Pending</option><option value="Active">Active</option><option value="Complete">Complete</option></select>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:90px">ID</th><th style="width:160px">Name</th><th style="width:110px">Date</th><th style="width:100px">Package</th><th style="width:110px">Paid</th><th style="width:120px">Payment</th><th style="width:100px">Status</th><th style="width:40px"></th></tr></thead>
+          <tbody id="cl-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── INVOICE BUILDER ── -->
+  <div class="dash-panel" id="panel-invoice">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+      <div>
+        <div class="dash-card">
+          <div class="dc-title">Invoice details</div>
+          <div class="fg2">
+            <div><label>Client name</label><input type="text" id="inv-client" placeholder="Business name" oninput="updateInvoice()"/></div>
+            <div><label>Invoice number</label><input type="text" id="inv-num" placeholder="JS-001" oninput="updateInvoice()"/></div>
+          </div>
+          <div class="fg2">
+            <div><label>Issue date</label><input type="date" id="inv-date" oninput="updateInvoice()"/></div>
+            <div><label>Due date</label><input type="date" id="inv-due" oninput="updateInvoice()"/></div>
+          </div>
+          <div class="fg2" style="margin-top:.5rem">
+            <div><label>Package</label><select id="inv-pkg" onchange="updateInvoice()"><option value="400">Starter — $400</option><option value="650">Standard — $650</option><option value="950">Premium — $950</option></select></div>
+            <div><label>Deposit paid ($)</label><input type="number" id="inv-deposit" placeholder="0" oninput="updateInvoice()"/></div>
+          </div>
+          <div style="margin-top:.8rem"><label>Notes</label><textarea id="inv-notes" rows="3" placeholder="Any extra notes..." oninput="updateInvoice()"></textarea></div>
+        </div>
+        <button class="btn-fill" style="width:100%" onclick="printInvoice()">Print / Save as PDF</button>
+      </div>
+      <div id="inv-preview-wrap">
+        <div class="inv-preview" id="inv-preview">
+          <div class="inv-top">
+            <div><div class="inv-from-name">Jay <em>Session</em></div><div class="inv-from-sub">Website Designer · Des Moines, Iowa<br>515-777-6043 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="daa9bfa9a9b3b5b4b0bba3e8ef9abdb7bbb3b6f4b9b5b7">[email&#160;protected]</a></div></div>
+            <div><div class="inv-word">Invoice</div><div class="inv-num" id="inv-num-display">No. —</div><div class="inv-num" id="inv-date-display"></div></div>
+          </div>
+          <div class="inv-bill-row">
+            <div><div class="inv-label">Billed to</div><div class="inv-field" id="inv-client-display">—</div></div>
+            <div><div class="inv-label">Package</div><div class="inv-field" id="inv-pkg-display">—</div></div>
+          </div>
+          <table class="inv-table">
+            <thead><tr><th>Description</th><th style="text-align:right">Amount</th></tr></thead>
+            <tbody id="inv-tbody"></tbody>
+          </table>
+          <div class="inv-totals"><div class="inv-totals-inner" id="inv-totals-display"></div></div>
+          <div style="margin-top:1rem;padding:1rem;background:var(--offwhite);border-left:3px solid var(--terra);font-size:.8rem;color:var(--dim);line-height:1.7" id="inv-notes-display"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ONBOARDING CHECKLIST ── -->
+  <div class="dash-panel" id="panel-checklist">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+      <div>
+        <p class="section-tag" style="margin-bottom:.3rem">Onboarding Checklist</p>
+        <div style="font-size:.85rem;color:var(--dim)">Click items to mark complete. Resets when you start a new project.</div>
+      </div>
+      <button class="btn-ghost" onclick="resetChecklist()" style="font-size:.72rem">Reset All</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <div class="dash-card">
+        <div class="dc-title">Before you start</div>
+        <div class="checklist" id="cl-before"></div>
+      </div>
+      <div class="dash-card">
+        <div class="dc-title">Content collection</div>
+        <div class="checklist" id="cl-content"></div>
+      </div>
+      <div class="dash-card">
+        <div class="dc-title">Build phase</div>
+        <div class="checklist" id="cl-build"></div>
+      </div>
+      <div class="dash-card">
+        <div class="dc-title">Launch & wrap-up</div>
+        <div class="checklist" id="cl-launch"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCRIPTS & TEMPLATES ── -->
+  <div class="dash-panel" id="panel-scripts">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+      <div>
+        <div class="dash-card">
+          <div class="dc-title">Cold DM / Text script</div>
+          <div class="script-card">
+            <div class="sc-head"><span class="sc-name">First message</span><span class="sc-tag">Instagram · Facebook · Text</span></div>
+            <div class="sc-body">Hey <span class="sc-fill">[Name]</span>! I came across <span class="sc-fill">[their business]</span> and love what you're doing. I'm a local website designer in Des Moines and noticed your site could use some love — I put together a quick example of what yours could look like. Mind if I send it over? No pitch, just want to show you what's possible 😊</div>
+          </div>
+          <div class="script-card">
+            <div class="sc-head"><span class="sc-name">If they say yes</span><span class="sc-tag">Follow-up</span></div>
+            <div class="sc-body">Awesome! Here's the example: <span class="sc-fill">[link to demo]</span><br><br>I build these for $400–$950 flat fee. Want to grab a quick call or I can come by?</div>
+          </div>
+          <div class="script-card">
+            <div class="sc-head"><span class="sc-name">If they ask "how much?"</span><span class="sc-tag">Pricing response</span></div>
+            <div class="sc-body">Flat rates — no surprises. Starter is $400, most popular is $650, premium is $950. All include mobile design, SEO basics, and I handle all the technical setup. Want me to send over a price sheet?</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-title">Testimonial request</div>
+          <div class="script-card">
+            <div class="sc-head"><span class="sc-name">Email after launch</span><div style="display:flex;gap:.5rem"><span class="sc-tag">Send within 48 hrs</span><button class="copy-btn" onclick="copyText(this, 'test-req')">Copy</button></div></div>
+            <div class="sc-body" id="test-req">Subject: Quick favor — would mean a lot to me!<br><br>Hi <span class="sc-fill">[Client Name]</span>!<br><br>So glad your new site is live — I hope you're already getting great responses! 🎉<br><br>If you had a good experience, would you be willing to leave a quick Google review? Even 2–3 sentences would be a huge help as I'm just getting started.<br><br>Just search "Jay Session website designer Des Moines" on Google, or reply here with a few words and I'll use it on my portfolio — whichever is easier.<br><br>Thank you so much for trusting me with your business!<br>— Jay · 515-777-6043</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="dash-card">
+          <div class="dc-title">Email templates</div>
+          <div class="script-card">
+            <div class="sc-head"><span class="sc-name">After the meeting</span><div style="display:flex;gap:.5rem"><span class="sc-tag">Send same day</span><button class="copy-btn" onclick="copyText(this, 'email-1')">Copy</button></div></div>
+            <div class="sc-body" id="email-1">Subject: Great meeting you — here's everything we talked about<br><br>Hi <span class="sc-fill">[Name]</span>,<br><br>It was great meeting you today! I really enjoyed learning about <span class="sc-fill">[their business]</span> and I'm excited about what we can build together.<br><br>I'm attaching my price sheet and proposal. Take your time looking it over, and if you have any questions just reply here or text me at 515-777-6043.<br><br>Once you're ready, I'll send the contract and we'll get started.<br><br>Talk soon,<br>Jay Session · 515-777-6043</div>
+          </div>
+          <div class="script-card">
+            <div class="sc-head"><span class="sc-name">Check-in (no reply)</span><div style="display:flex;gap:.5rem"><span class="sc-tag">3 days later</span><button class="copy-btn" onclick="copyText(this, 'email-2')">Copy</button></div></div>
+            <div class="sc-body" id="email-2">Subject: Re: Great meeting you — just checking in!<br><br>Hi <span class="sc-fill">[Name]</span>,<br><br>Just wanted to follow up on the proposal — I know things get busy!<br><br>Still excited about working on your website. If you have any questions or want a quick call, I'm happy to do that. No pressure at all.<br><br>— Jay · 515-777-6043</div>
+          </div>
+          <div class="script-card">
+            <div class="sc-head"><span class="sc-name">Final nudge</span><div style="display:flex;gap:.5rem"><span class="sc-tag">1 week later</span><button class="copy-btn" onclick="copyText(this, 'email-3')">Copy</button></div></div>
+            <div class="sc-body" id="email-3">Subject: Still here when you're ready<br><br>Hi <span class="sc-fill">[Name]</span>,<br><br>One last follow-up on the website project. My proposal is valid until <span class="sc-fill">[date]</span>. If timing isn't right just yet, no worries at all — feel free to reach out whenever you're ready.<br><br>It was a pleasure meeting you. Wishing you all the best!<br><br>Jay Session · 515-777-6043</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-title">Short bio (copy & paste)</div>
+          <div class="script-card">
+            <div class="sc-head"><span class="sc-name">Instagram bio</span><button class="copy-btn" onclick="copyText(this, 'bio-short')">Copy</button></div>
+            <div class="sc-body" id="bio-short">Hey, I'm Jay Session — a website designer based in Des Moines, Iowa. I build custom websites for local businesses that are clean, professional, and built to bring in real customers. Starting at $400, flat fee, no surprises.</div>
+          </div>
+          <div class="script-card">
+            <div class="sc-head"><span class="sc-name">Facebook / Google Bio</span><button class="copy-btn" onclick="copyText(this, 'bio-med')">Copy</button></div>
+            <div class="sc-body" id="bio-med">I'm Jay Session, a website designer right here in Des Moines, Iowa. I specialize in helping local businesses get online with a site that actually looks good and works on any device. Every website I build is custom designed from scratch — no templates. Flat rates starting at $400. Text me at 515-777-6043.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- dash-content -->
+</div><!-- dashboard-view -->
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── NAVIGATION ──
+function showDashboard(){
+  document.getElementById('pin-overlay').classList.add('show');
+  setTimeout(()=>document.getElementById('pin-input').focus(),100);
+}
+function checkPin(){
+  const val=document.getElementById('pin-input').value;
+  if(val==='082979'){
+    document.getElementById('pin-overlay').classList.remove('show');
+    document.getElementById('pin-input').value='';
+    document.getElementById('pin-error').style.display='none';
+    document.getElementById('website-view').classList.remove('active');
+    document.getElementById('dashboard-view').classList.add('active');
+    window.scrollTo(0,0);
+  } else {
+    document.getElementById('pin-error').style.display='block';
+    document.getElementById('pin-input').value='';
+    document.getElementById('pin-input').focus();
+  }
+}
+function closePin(){
+  document.getElementById('pin-overlay').classList.remove('show');
+  document.getElementById('pin-input').value='';
+  document.getElementById('pin-error').style.display='none';
+}
+function showWebsite(){
+  document.getElementById('dashboard-view').classList.remove('active');
+  document.getElementById('website-view').classList.add('active');
+  window.scrollTo(0,0);
+}
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+function showTab(tab){
+  document.querySelectorAll('.dash-tab').forEach((t,i)=>{
+    const tabs=['clients','invoice','checklist','scripts'];
+    t.classList.toggle('active', tabs[i]===tab);
+  });
+  document.querySelectorAll('.dash-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+tab).classList.add('active');
+}
+
+// ── NAV SCROLL ──
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll',()=>navEl&&navEl.classList.toggle('solid',scrollY>50));
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:0.05});
+reveals.forEach(el=>obs.observe(el));
+setTimeout(()=>reveals.forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('in');}),80);
+
+// ── TOAST ──
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+// ══════════════
+// CLIENT TRACKER
+// ══════════════
+let clients = JSON.parse(localStorage.getItem('js-clients')||'[]');
+let clientCounter = parseInt(localStorage.getItem('js-counter')||'1');
+let clFilterPkg='', clFilterSt='';
+
+function saveClients(){
+  localStorage.setItem('js-clients',JSON.stringify(clients));
+  localStorage.setItem('js-counter',String(clientCounter));
+  showToast();
+}
+function addClient(){
+  const name=document.getElementById('f-name').value.trim();
+  if(!name)return;
+  clients.push({
+    id:'JS-'+String(clientCounter).padStart(3,'0'),
+    name, date:document.getElementById('f-date').value,
+    pkg:document.getElementById('f-pkg').value,
+    amount:parseInt(document.getElementById('f-amount').value)||0,
+    pay:document.getElementById('f-pay').value,
+    status:document.getElementById('f-status').value
+  });
+  clientCounter++;
+  saveClients(); renderClients();
+  document.getElementById('f-name').value='';
+  document.getElementById('f-date').value='';
+  document.getElementById('f-amount').value='';
+}
+function removeClient(id){
+  clients=clients.filter(c=>c.id!==id);
+  saveClients(); renderClients();
+}
+function renderClients(){
+  const q=document.getElementById('cl-search')?.value.toLowerCase()||'';
+  const rows=clients.filter(c=>
+    (!q||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q))&&
+    (!clFilterPkg||c.pkg===clFilterPkg)&&
+    (!clFilterSt||c.status===clFilterSt)
+  );
+  const pkgCls=p=>p==='Starter'?'pkg-s':p==='Standard'?'pkg-st':'pkg-p';
+  const stCls=s=>s==='Active'?'st-active':s==='Complete'?'st-complete':'st-pending';
+  const payCls=p=>p==='Paid in Full'?'pay-full':p==='50% Deposit'?'pay-partial':'pay-unpaid';
+  const tbody=document.getElementById('cl-tbody');
+  tbody.innerHTML=rows.length?rows.map(c=>`
+    <tr>
+      <td class="mono">${c.id}</td>
+      <td style="font-weight:500">${c.name}</td>
+      <td>${c.date?new Date(c.date+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—'}</td>
+      <td><span class="badge ${pkgCls(c.pkg)}">${c.pkg}</span></td>
+      <td>$${c.amount.toLocaleString()}</td>
+      <td><span class="${payCls(c.pay)}">${c.pay}</span></td>
+      <td><span class="badge ${stCls(c.status)}">${c.status}</span></td>
+      <td><button class="del-btn" onclick="removeClient('${c.id}')">✕</button></td>
+    </tr>`).join('')
+    :'<tr><td colspan="8" class="empty-row">No clients yet — add your first one above</td></tr>';
+  document.getElementById('s-total').textContent=clients.length;
+  document.getElementById('s-active').textContent=clients.filter(c=>c.status==='Active').length;
+  document.getElementById('s-revenue').textContent='$'+clients.reduce((a,c)=>a+c.amount,0).toLocaleString();
+  document.getElementById('s-done').textContent=clients.filter(c=>c.status==='Complete').length;
+}
+renderClients();
+
+// ══════════════
+// INVOICE BUILDER
+// ══════════════
+function updateInvoice(){
+  const client=document.getElementById('inv-client').value||'—';
+  const num=document.getElementById('inv-num').value||'—';
+  const date=document.getElementById('inv-date').value;
+  const due=document.getElementById('inv-due').value;
+  const pkg=parseInt(document.getElementById('inv-pkg').value)||400;
+  const deposit=parseInt(document.getElementById('inv-deposit').value)||0;
+  const pkgNames={400:'Starter',650:'Standard',950:'Premium'};
+  const notes=document.getElementById('inv-notes').value;
+  const balance=pkg-deposit;
+
+  document.getElementById('inv-num-display').textContent='No. '+num;
+  document.getElementById('inv-client-display').textContent=client;
+  document.getElementById('inv-pkg-display').textContent=pkgNames[pkg]||'Custom';
+  document.getElementById('inv-date-display').textContent=(date?'Issued: '+new Date(date+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'')+
+    (due?' · Due: '+new Date(due+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'');
+
+  document.getElementById('inv-tbody').innerHTML=`
+    <tr><td>Website Design — ${pkgNames[pkg]||'Custom'} Package</td><td>$${pkg.toLocaleString()}</td></tr>
+    ${deposit>0?`<tr><td style="color:var(--dim)">Deposit previously paid</td><td style="color:var(--dim)">−$${deposit.toLocaleString()}</td></tr>`:''}
+  `;
+  document.getElementById('inv-totals-display').innerHTML=`
+    <div class="inv-tot-row"><span>Subtotal</span><span class="it-val">$${pkg.toLocaleString()}</span></div>
+    ${deposit>0?`<div class="inv-tot-row"><span>Deposit paid</span><span class="it-val">−$${deposit.toLocaleString()}</span></div>`:''}
+    <div class="inv-tot-row"><span>Balance due</span><span class="it-val">$${balance.toLocaleString()}</span></div>
+  `;
+  document.getElementById('inv-notes-display').innerHTML=notes||'Payment via Venmo, PayPal, or bank transfer to sessionjay25@gmail.com. Due before site goes live. Questions? 515-777-6043';
+}
+// Set default date
+document.getElementById('inv-date').value=new Date().toISOString().split('T')[0];
+updateInvoice();
+
+function printInvoice(){
+  const content=document.getElementById('inv-preview').outerHTML;
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>Invoice - Jay Session</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,300&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'DM Sans',sans-serif;font-weight:300;padding:2rem;background:#fff}
+  .inv-preview{max-width:700px;margin:0 auto;border:1px solid #ddd;padding:2rem}
+  .inv-top{display:flex;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:2px solid #1a1812}
+  .inv-from-name{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700}
+  .inv-from-name em{font-style:italic;font-weight:300;color:#b85c38}
+  .inv-from-sub{font-size:.7rem;color:#9c9080;margin-top:3px}
+  .inv-word{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;text-align:right}
+  .inv-num{font-size:.7rem;color:#9c9080;text-align:right}
+  .inv-bill-row{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:1.5rem}
+  .inv-label{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#9c9080;margin-bottom:.4rem}
+  .inv-field{font-size:.9rem;font-weight:500}
+  .inv-table{width:100%;border-collapse:collapse;margin-bottom:1rem}
+  .inv-table th{background:#1a1812;color:white;padding:8px 12px;font-size:.7rem;letter-spacing:.08em;text-align:left}
+  .inv-table td{padding:10px 12px;border-bottom:1px solid #eee;font-size:.85rem}
+  .inv-table td:last-child{text-align:right;font-family:'Fraunces',serif;font-size:1rem;font-weight:700}
+  .inv-totals{display:flex;justify-content:flex-end}
+  .inv-totals-inner{width:220px}
+  .inv-tot-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;font-size:.85rem}
+  .inv-tot-row:last-child{border-top:2px solid #1a1812;font-weight:700}
+  </style></head><body>${content}<script>window.print();<\/script></body></html>`);
+  w.document.close();
+}
+
+// ══════════════
+// CHECKLIST
+// ══════════════
+const CHECKLIST={
+  before:[
+    {id:'c1',title:'Contract signed',note:'Both parties have signed. You have a copy.'},
+    {id:'c2',title:'Deposit received (50%)',note:'Payment confirmed before any work begins.'},
+    {id:'c3',title:'Contract number assigned',note:'e.g. JS-001 — log it in your tracker'},
+    {id:'c4',title:'Kickoff email sent',note:'Welcome the client, confirm timeline and next steps.'},
+    {id:'c5',title:'Agreed delivery date set',note:'Both you and client know the expected launch date.'},
+  ],
+  content:[
+    {id:'c6',title:'Logo file received',note:'PNG or SVG preferred'},
+    {id:'c7',title:'Photos received',note:'Business, products, team, interior shots'},
+    {id:'c8',title:'All text / copy received',note:'About, menu, services, hours, etc.'},
+    {id:'c9',title:'Brand colors / fonts',note:'Ask: "Do you have brand guidelines?"'},
+    {id:'c10',title:'Reference sites shared',note:'"Any sites you like the look of?"'},
+    {id:'c11',title:'Social media handles',note:'Instagram, Facebook, etc. for footer links'},
+  ],
+  build:[
+    {id:'c12',title:'Wireframe / layout sketched',note:'Know where everything goes before building.'},
+    {id:'c13',title:'Homepage built',note:''},
+    {id:'c14',title:'All pages built',note:'Menu, About, Location, Contact, etc.'},
+    {id:'c15',title:'Mobile version checked',note:'Open on your phone — does it look right?'},
+    {id:'c16',title:'All links working',note:'Click every button and link. Fix broken ones.'},
+    {id:'c17',title:'Contact form tested',note:'Submit a test message — does it come through?'},
+    {id:'c18',title:'Spelling / typos reviewed',note:'Read every word on every page.'},
+  ],
+  launch:[
+    {id:'c19',title:'Preview link sent to client',note:'Share staging link for their review.'},
+    {id:'c20',title:'Client feedback received',note:'Get all changes in one message if possible.'},
+    {id:'c21',title:'Revisions complete',note:''},
+    {id:'c22',title:'Final payment received (50%)',note:'Collect before going live.'},
+    {id:'c23',title:'Site launched / files delivered',note:''},
+    {id:'c24',title:'Testimonial requested',note:'Ask while they\'re excited about the launch!'},
+    {id:'c25',title:'Added to portfolio',note:'Screenshot and save for your records.'},
+  ]
+};
+let checkDone=JSON.parse(localStorage.getItem('js-checklist')||'[]');
+
+function renderChecklist(){
+  Object.entries(CHECKLIST).forEach(([key,items])=>{
+    const el=document.getElementById('cl-'+key);
+    if(!el)return;
+    el.innerHTML=items.map(item=>`
+      <div class="cl-item${checkDone.includes(item.id)?' done':''}" onclick="toggleCheck('${item.id}')">
+        <div class="cl-box">${checkDone.includes(item.id)?'✓':''}</div>
+        <div class="cl-text"><span class="cl-strong">${item.title}</span>${item.note?`<span class="cl-note">${item.note}</span>`:''}</div>
+      </div>`).join('');
+  });
+}
+function toggleCheck(id){
+  if(checkDone.includes(id)) checkDone=checkDone.filter(i=>i!==id);
+  else checkDone.push(id);
+  localStorage.setItem('js-checklist',JSON.stringify(checkDone));
+  renderChecklist();
+  showToast();
+}
+function resetChecklist(){
+  checkDone=[];
+  localStorage.setItem('js-checklist','[]');
+  renderChecklist();
+}
+renderChecklist();
+
+// ── COPY BUTTONS ──
+function copyText(btn, id){
+  const el=document.getElementById(id);
+  const text=el.innerText;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='Copied!';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);
+  });
+}
+</script>
+</body>
+</html>
